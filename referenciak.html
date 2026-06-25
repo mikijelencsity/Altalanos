@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="hu"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Referenciák | ARCHISTUDIO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .filter-btn.active {
+            color: #181919;
+            border-bottom: 2px solid #181919;
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#e2e2e2",
+                      "surface-container": "#eeeeee",
+                      "on-tertiary-container": "#939495",
+                      "error": "#ba1a1a",
+                      "tertiary": "#171919",
+                      "on-error-container": "#93000a",
+                      "primary": "#181919",
+                      "inverse-on-surface": "#f0f1f1",
+                      "primary-fixed-dim": "#c8c6c6",
+                      "on-background": "#1a1c1c",
+                      "surface-container-low": "#f3f3f3",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "surface-container-high": "#e8e8e8",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e2e2e2",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#444748",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#f9f9f9",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "tertiary-container": "#2b2d2e",
+                      "outline": "#747878",
+                      "on-primary-container": "#959494",
+                      "inverse-surface": "#2f3131",
+                      "on-error": "#ffffff",
+                      "primary-container": "#2d2d2d",
+                      "secondary-container": "#e4e2e2",
+                      "outline-variant": "#c4c7c7",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "secondary-fixed": "#e4e2e2",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#c8c6c6",
+                      "on-secondary-container": "#646464",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "surface": "#f9f9f9",
+                      "on-surface": "#1a1c1c",
+                      "inverse-primary": "#c8c6c6",
+                      "secondary": "#5e5e5e",
+                      "surface-dim": "#dadada",
+                      "primary-fixed": "#e4e2e1",
+                      "on-primary-fixed": "#1b1c1c",
+                      "surface-container-highest": "#e2e2e2",
+                      "surface-tint": "#5f5e5e",
+                      "on-primary-fixed-variant": "#474747",
+                      "on-secondary-fixed-variant": "#474747",
+                      "background": "#f9f9f9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "16px",
+                      "xl": "24px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "margin-mobile": "20px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "xl": "80px",
+                      "xs": "4px",
+                      "md": "24px",
+                      "gutter": "24px",
+                      "lg": "48px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Geist"],
+                      "body-md": ["Inter"],
+                      "display-lg-mobile": ["Geist"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Geist"],
+                      "label-sm": ["Geist"],
+                      "display-lg": ["Geist"],
+                      "label-md": ["Geist"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm transition-all duration-300">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20">
+<a class="font-headline-md text-headline-md tracking-tighter text-primary inline-block transition-transform duration-300 hover:scale-105" href="index.html">
+                ARCHISTUDIO
+            </a>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-primary/40 pb-1 transition-all duration-300 font-body-md text-label-md" href="index.html">Főoldal</a>
+<a class="text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-primary/40 pb-1 transition-all duration-300 font-body-md text-label-md" href="szolgaltatasok.html">Szolgáltatások</a>
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 transition-colors duration-300 font-body-md text-label-md" href="referenciak.html">Referenciák</a>
+<a class="text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-primary/40 pb-1 transition-all duration-300 font-body-md text-label-md" href="rolunk.html">Rólunk</a>
+<a class="text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-primary/40 pb-1 transition-all duration-300 font-body-md text-label-md" href="kapcsolat.html">Kapcsolat</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="hidden lg:block bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:opacity-80 hover:scale-105 transition-all active:scale-95 duration-300">
+                    Ajánlatkérés
+                </button>
+<button class="md:hidden text-primary" id="mobile-menu-btn" aria-label="Menü megnyitása">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<div class="fixed inset-0 bg-black/50 z-[55] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" id="mobile-menu-overlay"></div>
+<aside class="fixed top-0 right-0 h-full w-[78%] max-w-[360px] bg-white z-[60] translate-x-full transition-transform duration-300 ease-out flex flex-col md:hidden shadow-2xl" id="mobile-menu">
+<div class="flex justify-between items-center h-20 px-6 border-b border-outline-variant/30">
+<span class="font-headline-md text-headline-md tracking-tighter text-primary">ARCHISTUDIO</span>
+<button class="text-primary" id="mobile-menu-close" aria-label="Menü bezárása">
+<span class="material-symbols-outlined text-[28px]">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-1 px-6 pt-6">
+<a class="py-4 text-xl text-on-surface-variant hover:text-primary border-b border-outline-variant/20 transition-colors" href="index.html">Főoldal</a>
+<a class="py-4 text-xl text-on-surface-variant hover:text-primary border-b border-outline-variant/20 transition-colors" href="szolgaltatasok.html">Szolgáltatások</a>
+<a class="py-4 text-xl text-primary font-semibold border-b border-outline-variant/20" href="referenciak.html">Referenciák</a>
+<a class="py-4 text-xl text-on-surface-variant hover:text-primary border-b border-outline-variant/20 transition-colors" href="rolunk.html">Rólunk</a>
+<a class="py-4 text-xl text-on-surface-variant hover:text-primary border-b border-outline-variant/20 transition-colors" href="kapcsolat.html">Kapcsolat</a>
+</nav>
+<div class="mt-auto px-6 pb-10">
+<button class="w-full bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:opacity-80 transition-opacity active:scale-95">
+                    Ajánlatkérés
+                </button>
+</div>
+</aside>
+<main class="pt-20">
+<!-- Hero Header -->
+<section class="relative h-[614px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-black/40 z-10"></div>
+<div class="w-full h-full" data-alt="A breathtaking ultra-wide shot of a modern, minimalist concrete and glass villa at dusk. The building features clean horizontal lines and expansive windows reflecting a serene garden with soft architectural uplighting. The sky is a deep twilight blue, contrasting with the warm interior glow of the structure. The overall aesthetic is one of architectural precision and understated luxury, emphasizing the firm's mastery of space and light." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_skBVqN_17MzDY7hpiPZPNw0AEheHT2bR8fD-nI2c3o3VAB-2FnuzODJoOjLqBQkAHTq7IGifMbvFLDZe8J2ukyvWLLJxZho0xpkzSmpXG9_MXHGe4d2OXxOdchocCS7AFHRCYdEGs6QqtDLhZMZejOUDI2aOosk8ZUkrt5InomYHbmw8zBzUFDi72KusEchd_ATsrNTeXlA6nGP2Z1SR_umF_EQj16yPOn6YFUG40wo5ps71izPK')"></div>
+</div>
+<div class="relative z-20 max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop w-full text-white">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight animate-fade-in-up">
+                    Referenciáink
+                </h1>
+<p class="mt-4 font-body-lg text-body-lg max-w-2xl text-white/90 animate-fade-in-up" style="animation-delay: 0.2s">
+                    Munkáink, amelyekre büszkék vagyunk. Fedezze fel az építészeti precizitás és a modern luxus találkozását projektjeinken keresztül.
+                </p>
+</div>
+</section>
+<!-- Project Filtering & Gallery -->
+<section class="py-xl bg-background">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Filter Bar -->
+<div class="flex flex-wrap items-center justify-between gap-6 mb-lg border-b border-outline-variant/30 pb-4">
+<div class="flex space-x-8 overflow-x-auto pb-2 scrollbar-hide">
+<button class="filter-btn active font-label-md text-label-md whitespace-nowrap transition-all pb-4">Összes</button>
+<button class="filter-btn text-on-surface-variant hover:text-primary font-label-md text-label-md whitespace-nowrap transition-all pb-4">Lakóépületek</button>
+<button class="filter-btn text-on-surface-variant hover:text-primary font-label-md text-label-md whitespace-nowrap transition-all pb-4">Irodák</button>
+<button class="filter-btn text-on-surface-variant hover:text-primary font-label-md text-label-md whitespace-nowrap transition-all pb-4">Középületek</button>
+</div>
+<div class="hidden md:flex items-center text-on-surface-variant">
+<span class="font-label-md text-label-md mr-2">Nézet:</span>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container rounded-lg transition-colors">grid_view</button>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container rounded-lg transition-colors">view_agenda</button>
+</div>
+</div>
+<!-- Grid of Project Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="project-card group relative overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/20 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<div class="w-full h-full transition-transform duration-700 group-hover:scale-110" data-alt="A luxury contemporary residence in Budapest, featuring a cantilevered upper floor and dark metal cladding against white limestone walls. High-resolution photography highlights the sharp edges and premium textures under a clear midday sun. Surrounded by manicured minimalist landscaping including ornamental grasses and stepping stones. The image conveys a high-end, editorial feel typical of luxury architecture magazines." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_dSQmY8WdkZa2A9stQ6anouWaeNDl7kwfMhZ4W6wjNPlc1PMb13MI4gqs-6e8BNmLqWu0gloTtPf5PvAwkzL49MXKL3AkoxPv5R7NRK5ke_LRuTGn5rqB56ecf9UnzBLCADvxPakTNoYrw8jacBM1kBTmlTr3HnCa6I7bLxCsGOlpPkl19e_SUdLF7aydtwzwxuZW3oZpdvrXiNX8JTohEb7rlGKlJvMVKBi2ieTTCs6H3l2IX0gW')"></div>
+</div>
+<div class="p-md">
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-widest">LAKÓÉPÜLET</span>
+<h3 class="mt-2 font-headline-md text-headline-md">Villa Hilltop</h3>
+<div class="mt-4 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-1">location_on</span>
+<span class="text-label-md font-label-md">Budapest, II. kerület</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="project-card group relative overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/20 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<div class="w-full h-full transition-transform duration-700 group-hover:scale-110" data-alt="The sleek glass facade of a multi-story corporate headquarters in a modern business district. Reflections of clouds and nearby skyscrapers are visible on the floor-to-ceiling glass panels. Structural steel elements are visible, showcasing a high-tech architectural style. Photographed from a low angle to emphasize the height and power of the building, with a neutral and cool color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCd-TJRexnJTgJNOFA_z6dtDr-HmSahkHW7u3KApYuDsG0PpKH-lJyrFA4li6IvG65hF00MKoFyRXsJc5c8xVDFNVtc0e88Vmoro5riWyazKvJqkr1q09CjRtweZkaNrX3qpm3eTsxRRXDhsZWbimJYFaKP4zNKKwnbENyT5doksTrA-vigZC1DXNW-8GcR4vPAxMoU6s5DrD12pmivwRfnrxD98o8PKaiPyma7MlK82LAcNXdbtC9j')"></div>
+</div>
+<div class="p-md">
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-widest">IRODA</span>
+<h3 class="mt-2 font-headline-md text-headline-md">Zenith Office Hub</h3>
+<div class="mt-4 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-1">location_on</span>
+<span class="text-label-md font-label-md">Budapest, XIII. kerület</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="project-card group relative overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/20 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<div class="w-full h-full transition-transform duration-700 group-hover:scale-110" data-alt="A contemporary public library or museum building with organic, flowing concrete shapes and large circular cut-outs that allow natural light to flood the interior. The building sits in a lush public park, with people walking on paved pathways in the foreground. The lighting is soft and diffuse, creating a welcoming atmosphere that balances raw industrial materials with natural beauty." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPgagJgXZcDkb6rMgdL547z3MPGDOVHocVGJPgXsB1SygIgyNrdJGlhZd32ZeFnM0UbhvFhI8vuIfhB9gQn3l7LYPHCkIqQeu7OrX_ise7TW4UQCbJMegQ5IznW8dVPOc9WS6ZUdyQJ_HQqc_YHcXv9gObIseaI3HNAhD1MlVs1Cpv-XwYMF6nT8MrScdLE-U21gv8QtX5OxkXzP0LUUwpKXNKUGWP6Ep2j3sCS3nm28tcZuxvUy7Y')"></div>
+</div>
+<div class="p-md">
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-widest">KÖZÉPÜLET</span>
+<h3 class="mt-2 font-headline-md text-headline-md">Városi Könyvtár</h3>
+<div class="mt-4 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-1">location_on</span>
+<span class="text-label-md font-label-md">Győr</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="project-card group relative overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/20 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<div class="w-full h-full transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist holiday home on the shores of Lake Balaton. The design features large sliding glass doors that open onto a wooden deck with an infinity pool that seems to merge with the lake. The architecture uses natural materials like charred wood siding and local stone. The golden hour light casts long shadows and highlights the warm tones of the wood and the calm blue water." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA8XexB6EwhzH-yvWWFy_PxJuo1Y4ajH6TgCBcqmwLuvOzkDxSbhHslUQ-nlEFFHfAOBsPtebwF9nUsypUwSiAQcfHQddpVd0RJDHywN4J6qUwybjjp6EMz5sNtlS2uxFDilBG1cCNglarHhI5ZtHbJUi75zhimwK_JHNDT-aMK_AO7FHNYdbe3sLoUZJ-obQn1qRpDBQrxsVnQ4YKKORdFxuY_aV23nKfEDpW5a7lanY7TBUEXHCRX')"></div>
+</div>
+<div class="p-md">
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-widest">LAKÓÉPÜLET</span>
+<h3 class="mt-2 font-headline-md text-headline-md">Lakeside Retreat</h3>
+<div class="mt-4 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-1">location_on</span>
+<span class="text-label-md font-label-md">Balatonfüred</span>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="project-card group relative overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/20 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<div class="w-full h-full transition-transform duration-700 group-hover:scale-110" data-alt="The interior of a premium office lobby with a three-story atrium. Floating minimalist stairs made of steel and glass cut through the space. A large green wall with tropical plants provides a natural focal point against the white marble floors and dark wood paneling. High-key lighting creates a bright, energetic, and professional atmosphere suitable for a world-class architectural firm's showcase." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJs5RJLbi9fLOi4_jX1uhsRjGqhFdc8kagK2S-HqdzxI0Fy6F0bz8T0BlZR2XdyAvKzMOeZDELaK5HQ_KJ77qMF-_tyyY-ya3Tfuc2HNfqBpOMMvreEHUquLLQ_6VOYHauAF6oSiktdftHg4b4wnfpPQTWCP1YZeVDUBVH0WlWF8Fwm8d1Iib7iE4P-dt7NheRsiuZbF6uKgzHwOJiqUNmxSwFqgC99ci9eU8y8sq2KGyR5R-Vv_VH')"></div>
+</div>
+<div class="p-md">
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-widest">IRODA</span>
+<h3 class="mt-2 font-headline-md text-headline-md">Prisma Plaza</h3>
+<div class="mt-4 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-1">location_on</span>
+<span class="text-label-md font-label-md">Budapest, XI. kerület</span>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="project-card group relative overflow-hidden rounded-lg bg-surface-container-lowest border border-outline-variant/20 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/5] overflow-hidden">
+<div class="w-full h-full transition-transform duration-700 group-hover:scale-110" data-alt="An innovative sports complex with a translucent fabric roof that glows softly from within at night. The surrounding landscape includes modern outdoor courts and seating areas made from poured concrete. The architectural style is futuristic and athletic, utilizing dynamic angles and bright lighting. The shot is taken during the 'blue hour' to capture the contrast between the building's internal glow and the cool ambient light." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAei-ebJkAVywNwWWHNBtAedMB86sXxmdwvC-rus-Hn5raemnVWs9H0bwXDyewPnYjt_dRaqAZxJpaIHCpN-SeT9Y2qxw5xpNMOfMjwfNdgdG_bVwCjY4FpNMICadMVjSskKkBSplr0m_gHP-jiEZEbFjG-ZiYrH4weNeAK3a0oahQHdOe2bAodjEels1VDxlZjg7iNtufAsIozp7pMy9D0NBjjNOMzSLLdfXb7xtilfakH7ZdQPHXV')"></div>
+</div>
+<div class="p-md">
+<span class="text-label-sm font-label-sm text-on-surface-variant tracking-widest">KÖZÉPÜLET</span>
+<h3 class="mt-2 font-headline-md text-headline-md">Sport Aréna</h3>
+<div class="mt-4 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] mr-1">location_on</span>
+<span class="text-label-md font-label-md">Debrecen</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Case Study Highlight -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col lg:flex-row gap-xl items-center">
+<div class="w-full lg:w-3/5 order-2 lg:order-1">
+<div class="relative rounded-lg overflow-hidden shadow-xl">
+<div class="aspect-[16/9] w-full h-full" data-alt="A wide panoramic view of a luxury residential complex integrated into a steep hillside. The architecture features multiple tiered levels with green roofs and private infinity pools. The construction demonstrates incredible technical precision in dealing with difficult terrain. The lighting is bright and airy, reflecting a high-end Mediterranean-inspired aesthetic adapted for the Hungarian landscape." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBKPoxodDqR96fF1y9IiXvHi3tRHJ2Que876Pd2nsKmUKmoQhuXmeloh2TYx2QIjil9vnaqLP5hyP4EUJ_rSYaD6opTymb3y8f2cZdpwwGsgljmJMxKkuUPj7bvuxCs5-s1at8dYQbIBhL6Pq-wnW7HgJB5c7Un6cXK7hqx65AxjfCD7pjYP8UTZzA3b2dLA8ZSipQ4-bQouSFw9gIena__NgsVR_TZIyN9cCB-2A8EJLLi2GbH0853')"></div>
+<div class="absolute bottom-0 right-0 bg-primary text-on-primary p-6 rounded-tl-lg hidden md:block">
+<p class="font-headline-md text-headline-md">Highlight Projekt</p>
+<p class="font-label-md text-label-md opacity-80 uppercase tracking-widest">Műszaki Bravúr</p>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-2/5 order-1 lg:order-2">
+<span class="text-label-sm font-label-sm text-primary tracking-widest uppercase">Esettanulmány</span>
+<h2 class="mt-4 font-display-lg text-headline-lg md:text-[48px] leading-tight text-primary">Hillside Terraces</h2>
+<p class="mt-6 text-on-surface-variant font-body-lg text-body-lg">
+                            Egy 45 fokos lejtőn megvalósított luxus lakópark, ahol a legnagyobb kihívást a statikai stabilitás és a természeti környezet megóvása jelentette.
+                        </p>
+<div class="mt-8 space-y-6">
+<div>
+<h4 class="font-label-md text-label-md font-semibold text-primary uppercase">Kihívás</h4>
+<p class="mt-2 text-on-surface-variant">A meredek terepviszonyok miatt különleges mélyalapozási technológiára és egyedi vízelvezetési rendszerre volt szükség.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-semibold text-primary uppercase">Megoldás</h4>
+<p class="mt-2 text-on-surface-variant">Archistudio mérnökei egy moduláris teraszrendszert fejlesztettek ki, amely minimalizálta a földmunkát és maximalizálta a panorámát minden lakás számára.</p>
+</div>
+</div>
+<button class="mt-10 flex items-center font-label-md text-label-md text-primary group">
+                            Teljes projekt megtekintése
+                            <span class="material-symbols-outlined ml-2 transition-transform group-hover:translate-x-2">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl bg-white">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="bg-primary p-lg md:p-xl rounded-xl flex flex-col md:flex-row items-center justify-between gap-md text-center md:text-left">
+<div>
+<h2 class="text-on-primary font-display-lg text-headline-lg md:text-[48px]">Szeretné látni álmai tervét megvalósulni?</h2>
+<p class="text-on-primary-container mt-4 font-body-lg text-body-lg">Vegyük fel a kapcsolatot és építsük fel közösen a jövőt.</p>
+</div>
+<button class="bg-white text-primary px-10 py-5 rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors whitespace-nowrap">
+                        Konzultáció kérése
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg bg-surface-container-lowest border-t border-outline-variant">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-md text-headline-md text-primary mb-6">ARCHISTUDIO</div>
+<p class="text-on-surface-variant mb-6 text-label-md">Minőségi építészet és kivitelezés Budapest szívében, több mint 15 év tapasztalattal.</p>
+<div class="flex space-x-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+</div>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md text-primary uppercase mb-6">Navigáció</h4>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-all duration-200" href="szolgaltatasok.html">Szolgáltatások</a></li>
+<li><a class="text-primary font-semibold" href="referenciak.html">Referenciák</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all duration-200" href="rolunk.html">Rólunk</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all duration-200" href="#">Karrier</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md text-primary uppercase mb-6">Kapcsolat</h4>
+<ul class="space-y-4 text-on-surface-variant">
+<li class="flex items-start">
+<span class="material-symbols-outlined text-[20px] mr-3 mt-1">location_on</span>
+<span>1117 Budapest, Architekt utca 24.</span>
+</li>
+<li class="flex items-center">
+<span class="material-symbols-outlined text-[20px] mr-3">call</span>
+<span>+36 1 234 5678</span>
+</li>
+<li class="flex items-center">
+<span class="material-symbols-outlined text-[20px] mr-3">mail</span>
+<span>info@archistudio.hu</span>
+</li>
+</ul>
+</div>
+<div class="col-span-1">
+<h4 class="font-label-md text-label-md text-primary uppercase mb-6">Értesítő</h4>
+<p class="text-on-surface-variant text-label-md mb-4">Iratkozzon fel hírlevelünkre a legújabb projektjeinkért.</p>
+<div class="flex">
+<input class="bg-surface-container border-none rounded-l-lg p-3 w-full focus:ring-1 focus:ring-primary text-label-md" placeholder="E-mail cím" type="email"/>
+<button class="bg-primary text-on-primary px-4 rounded-r-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop mt-lg pt-base border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 text-label-sm text-on-tertiary-container">
+<div>© 2024 Archistudio Kft. Minden jog fenntartva.</div>
+<div class="flex space-x-6">
+<a class="hover:text-primary transition-all duration-200" href="#">Adatvédelem</a>
+<a class="hover:text-primary transition-all duration-200" href="#">Sütik</a>
+<a class="hover:text-primary transition-all duration-200" href="#">Általános Szerződési Feltételek</a>
+</div>
+</div>
+</footer>
+<script>
+        // Mobile Slide-in Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        function openMobileMenu() {
+            const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+            document.body.style.paddingRight = scrollbarWidth + 'px';
+            document.body.style.overflow = 'hidden';
+            mobileMenu.classList.remove('translate-x-full');
+            mobileMenuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        }
+        function closeMobileMenu() {
+            document.body.style.paddingRight = '';
+            document.body.style.overflow = '';
+            mobileMenu.classList.add('translate-x-full');
+            mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenu));
+
+        // Simple filter interaction
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'text-primary', 'font-semibold', 'border-b-2', 'border-primary');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.add('active', 'text-primary', 'font-semibold', 'border-b-2', 'border-primary');
+                btn.classList.remove('text-on-surface-variant');
+            });
+        });
+
+        // Sticky nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+        });
+    </script>
+</body></html>

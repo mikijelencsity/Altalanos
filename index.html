@@ -1,0 +1,464 @@
+<!-- Design System -->
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="hu"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARCHISTUDIO | Megbízható Építőipari Kivitelezés</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-container": "#eeeeee",
+                    "on-tertiary-container": "#939495",
+                    "error": "#ba1a1a",
+                    "tertiary": "#171919",
+                    "on-error-container": "#93000a",
+                    "primary": "#181919",
+                    "inverse-on-surface": "#f0f1f1",
+                    "primary-fixed-dim": "#c8c6c6",
+                    "on-background": "#1a1c1c",
+                    "surface-container-low": "#f3f3f3",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "surface-container-high": "#e8e8e8",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e2e2e2",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9f9",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "tertiary-container": "#2b2d2e",
+                    "outline": "#747878",
+                    "on-primary-container": "#959494",
+                    "inverse-surface": "#2f3131",
+                    "on-error": "#ffffff",
+                    "primary-container": "#2d2d2d",
+                    "secondary-container": "#e4e2e2",
+                    "outline-variant": "#c4c7c7",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "secondary-fixed": "#e4e2e2",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#c8c6c6",
+                    "on-secondary-container": "#646464",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "surface": "#f9f9f9",
+                    "on-surface": "#1a1c1c",
+                    "inverse-primary": "#c8c6c6",
+                    "secondary": "#5e5e5e",
+                    "surface-dim": "#dadada",
+                    "primary-fixed": "#e4e2e1",
+                    "on-primary-fixed": "#1b1c1c",
+                    "surface-container-highest": "#e2e2e2",
+                    "surface-tint": "#5f5e5e",
+                    "on-primary-fixed-variant": "#474747",
+                    "on-secondary-fixed-variant": "#474747",
+                    "background": "#f9f9f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Geist"],
+                    "body-md": ["Inter"],
+                    "display-lg-mobile": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "label-md": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #E5E5E5;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20" id="nav-inner">
+<a class="font-headline-md text-headline-md tracking-tighter text-primary inline-block transition-transform duration-300 hover:scale-105" href="index.html">ARCHISTUDIO</a>
+<nav class="hidden md:flex gap-md items-center">
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 font-label-md text-label-md transition-colors duration-300" href="index.html">Főoldal</a>
+<a class="text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-primary/40 pb-1 transition-all duration-300 font-label-md text-label-md" href="szolgaltatasok.html">Szolgáltatások</a>
+<a class="text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-primary/40 pb-1 transition-all duration-300 font-label-md text-label-md" href="referenciak.html">Referenciák</a>
+<a class="text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-primary/40 pb-1 transition-all duration-300 font-label-md text-label-md" href="rolunk.html">Rólunk</a>
+<a class="text-on-surface-variant hover:text-primary border-b-2 border-transparent hover:border-primary/40 pb-1 transition-all duration-300 font-label-md text-label-md" href="kapcsolat.html">Kapcsolat</a>
+</nav>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-80 hover:scale-105 transition-all active:scale-95 duration-300 hidden md:inline-flex">
+                Ajánlatkérés
+            </button>
+<button class="md:hidden text-primary" id="mobile-menu-btn" aria-label="Menü megnyitása">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+</div>
+</header>
+<div class="fixed inset-0 bg-black/50 z-[55] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" id="mobile-menu-overlay"></div>
+<aside class="fixed top-0 right-0 h-full w-[78%] max-w-[360px] bg-white z-[60] translate-x-full transition-transform duration-300 ease-out flex flex-col md:hidden shadow-2xl" id="mobile-menu">
+<div class="flex justify-between items-center h-20 px-margin-mobile border-b border-outline-variant/30">
+<span class="font-headline-md text-headline-md tracking-tighter text-primary">ARCHISTUDIO</span>
+<button class="text-primary" id="mobile-menu-close" aria-label="Menü bezárása">
+<span class="material-symbols-outlined text-[28px]">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-1 px-margin-mobile pt-6">
+<a class="py-4 text-xl text-primary font-semibold border-b border-outline-variant/20" href="index.html">Főoldal</a>
+<a class="py-4 text-xl text-on-surface-variant hover:text-primary border-b border-outline-variant/20 transition-colors" href="szolgaltatasok.html">Szolgáltatások</a>
+<a class="py-4 text-xl text-on-surface-variant hover:text-primary border-b border-outline-variant/20 transition-colors" href="referenciak.html">Referenciák</a>
+<a class="py-4 text-xl text-on-surface-variant hover:text-primary border-b border-outline-variant/20 transition-colors" href="rolunk.html">Rólunk</a>
+<a class="py-4 text-xl text-on-surface-variant hover:text-primary border-b border-outline-variant/20 transition-colors" href="kapcsolat.html">Kapcsolat</a>
+</nav>
+<div class="mt-auto px-margin-mobile pb-10">
+<button class="w-full bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:opacity-80 transition-opacity active:scale-95">
+                Ajánlatkérés
+            </button>
+</div>
+</aside>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[calc(100vh-80px)] min-h-[600px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="A cinematic, low-angle shot of a stunning modern villa with clean architectural lines, floor-to-ceiling glass walls, and premium concrete finishes. The scene is bathed in the soft, warm glow of a golden hour sunset, highlighting the textures of high-end construction materials. The background is a lush, minimalist landscape that emphasizes the property's exclusivity and calm, luxurious atmosphere. Pristine whites and deep charcoal tones dominate the aesthetic, reflecting a high-end architectural firm's portfolio." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBa7wxZAmqtoxGnn1crPSYatEhK9GLAjaynjp6ENjQfWoNPyTIY1LAUztLYDfdp0ZIO9ReippSb4fSYx96IReyCYboMdx4-unbVMtK4Axs4Mm8upMzS1zCgCS_LPMsQWw43uMCXrfSeFUsddUQ96qoa2efLCniGp3pAqdnFq9VqNStAh9rwm0ao620BChOab0jaiUp8MsyoXVyFyn7s0ScAH7HM-GPG2F9_5LH6EM3Y6PuYfYmZm57y')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 via-40% to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop w-full">
+<div class="max-w-2xl reveal">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 leading-[1.1]">
+                        Megbízható kivitelezés, amire hosszú távon is számíthat.
+                    </h1>
+<p class="font-body-lg text-body-lg text-secondary mb-8 max-w-lg">
+                        Prémium építőipari megoldások a tervezéstől az átadásig. Precizitás, szakértelem és minőségi alapanyagok minden projektünknél.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:shadow-lg transition-all">
+                            Ajánlatot kérek
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="border border-outline text-primary px-8 py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-white/50 transition-all">
+<span class="material-symbols-outlined text-[18px]">call</span>
+                            Hívás most
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Strip -->
+<section class="bg-surface-container-low py-sm border-y border-outline-variant/30">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-wrap justify-between gap-md py-6 opacity-70">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Megbízhatóság</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary">architecture</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Precíz munkavégzés</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary">history_edu</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Szakmai tapasztalat</span>
+</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary">workspace_premium</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Garantált minőség</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Preview -->
+<section class="py-xl bg-white">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="mb-lg reveal">
+<span class="text-primary font-label-md text-label-md tracking-widest uppercase mb-4 block">Szolgáltatásaink</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Teljes körű építőipari megoldások</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter reveal">
+<!-- Card 1 -->
+<div class="group bg-surface-container-lowest p-md rounded-xl border border-outline-variant hover:shadow-xl transition-all duration-500">
+<div class="w-12 h-12 bg-primary-container text-on-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">home_work</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Generálkivitelezés</h3>
+<p class="text-secondary mb-6">A tervezéstől a kulcsrakész átadásig minden folyamatot egy kézben tartunk, levéve a terhet az Ön válláról.</p>
+<a class="inline-flex items-center gap-1 text-primary font-label-md text-label-md group-hover:underline" href="#">Tudjon meg többet <span class="material-symbols-outlined text-[16px]">north_east</span></a>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-lowest p-md rounded-xl border border-outline-variant hover:shadow-xl transition-all duration-500">
+<div class="w-12 h-12 bg-primary-container text-on-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">imagesmode</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Felújítás</h3>
+<p class="text-secondary mb-6">Meglévő épületek korszerűsítése és esztétikai megújítása a legmodernebb technológiák alkalmazásával.</p>
+<a class="inline-flex items-center gap-1 text-primary font-label-md text-label-md group-hover:underline" href="#">Tudjon meg többet <span class="material-symbols-outlined text-[16px]">north_east</span></a>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-lowest p-md rounded-xl border border-outline-variant hover:shadow-xl transition-all duration-500">
+<div class="w-12 h-12 bg-primary-container text-on-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">format_paint</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4">Külső-belső munkák</h3>
+<p class="text-secondary mb-6">Szigetelés, festés, burkolás és minden egyéb szakipari munka, ahol a részletek kidolgozottsága a döntő.</p>
+<a class="inline-flex items-center gap-1 text-primary font-label-md text-label-md group-hover:underline" href="#">Tudjon meg többet <span class="material-symbols-outlined text-[16px]">north_east</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Projects -->
+<section class="py-xl bg-surface">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-lg reveal">
+<div>
+<span class="text-primary font-label-md text-label-md tracking-widest uppercase mb-4 block">Referenciák</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">Kiemelt projektjeink</h2>
+</div>
+<button class="hidden md:flex text-primary font-label-md text-label-md items-center gap-2 hover:opacity-70 transition-opacity">
+                        Összes megtekintése
+                        <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter reveal">
+<!-- Project 1 -->
+<div class="group relative overflow-hidden rounded-xl h-[500px]">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="High-resolution architectural photograph of a luxury contemporary home with minimalist design. The building features dark charcoal facades, warm wooden accents, and expansive windows reflecting a clear blue sky. The landscaping is perfectly manicured with slate walkways and subtle exterior lighting. The overall mood is sophisticated and expensive, showcasing the highest quality construction work in a bright, modern setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnUFw79LO2j6vpE9BB50_qYK658AQd-J0RKlsQU6ZK-xLBnNTJG5-ua3Gu74vsuJfMDv6xq1_lkHBrI7c7iN-MfRaF2Cd3RwtDcHMFdmZ206TPrkTU89f98kJnSTLDO8USdIoKs6Ul908Y2YjRrry0w-Sd__uZNHbnmZ8EiirW_TCFU1y-yW5C5dkAZPu3IofaEGvzY7QHHRMLydz6d_CNXui4aqxuTvOIrT4Sg1f94RXbuH5IiETl')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-lg">
+<span class="text-white/70 font-label-sm text-label-sm uppercase mb-2">Budapest, II. Kerület</span>
+<h4 class="text-white font-headline-md text-headline-md">Modern Villa - Minimal Design</h4>
+<p class="text-white/80 mt-2 max-w-sm">450m² alapterületű, okosotthon technológiával felszerelt luxus családi ház.</p>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative overflow-hidden rounded-xl h-[500px]">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A photograph of a newly completed upscale commercial office building with a striking glass curtain wall. The design is sleek and professional, featuring steel beams and polished stone surfaces. Interior lights are visible through the glass, suggesting a warm and productive environment. The shot is taken during the daytime with bright, natural lighting that emphasizes the clean surfaces and precise alignment of the construction elements." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtoY362nH1C0ZuFnkwm8QTAdY69aFfBnF4vruLjaQ2269CQgFxXePSU32FzYlC3d3wth4UYBgYkTDiEhCwmihmb4D_BVIkbpVpUSw623nU80_dGQ17Q5j4h_etD-M8Tr0CdNwgn1lHWUmQZVPXFslzBEcUp3LmKFbWdcg1LBJOrDAGB0w3cFUXzpRiMt9NsazRzoZ6Drkxqs9S5J5EJrPxW0QB_cofmuBsFVYIPz34yK3ied_tbtLA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-lg">
+<span class="text-white/70 font-label-sm text-label-sm uppercase mb-2">Budaörs</span>
+<h4 class="text-white font-headline-md text-headline-md">Prémium Irodaház</h4>
+<p class="text-white/80 mt-2 max-w-sm">Környezettudatos építészeti megoldások és A+ energetikai besorolás.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-xl bg-white overflow-hidden">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div class="reveal">
+<span class="text-primary font-label-md text-label-md tracking-widest uppercase mb-4 block">Miért mi?</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-lg">Évtizedes tapasztalat és emberközpontú szemlélet</h2>
+<div class="space-y-md">
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-12 h-12 rounded-full border border-primary flex items-center justify-center font-bold">1</div>
+<div>
+<h5 class="font-headline-md text-headline-md mb-2">Transzparens árazás</h5>
+<p class="text-secondary">Nincsenek rejtett költségek. Részletes és átlátható költségvetést készítünk minden munkafázishoz.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-12 h-12 rounded-full border border-primary flex items-center justify-center font-bold">2</div>
+<div>
+<h5 class="font-headline-md text-headline-md mb-2">Folyamatos kommunikáció</h5>
+<p class="text-secondary">Saját projektvezetőt biztosítunk, aki napi szinten tájékoztatja Önt az építkezés állásáról.</p>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex-shrink-0 w-12 h-12 rounded-full border border-primary flex items-center justify-center font-bold">3</div>
+<div>
+<h5 class="font-headline-md text-headline-md mb-2">Garanciális biztonság</h5>
+<p class="text-secondary">Munkáinkra teljes körű garanciát vállalunk, mert bízunk szakembereink szaktudásában.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative reveal h-[600px]">
+<div class="absolute inset-0 translate-x-12 translate-y-12 bg-surface-container rounded-xl z-0"></div>
+<div class="relative z-10 w-full h-full bg-cover bg-center rounded-xl shadow-2xl" data-alt="A professional architectural detail shot showing a civil engineer and an architect reviewing blueprints on a construction site. They are standing in a partially finished high-end residential building with exposed premium materials like raw concrete and steel. The lighting is bright and airy, conveying a sense of transparency and professionalism. The focus is on the collaboration and technical precision of the team, using a soft depth-of-field effect." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAglz0NFZtVBRQHNeg5sWTMt5qBfcxogq566VtzO8gKWyF1XINbNHMU55yNrYRugmwEoLT1Tnb0_6SLC33R2reHDELbezqoIBdHommo0mjnz_YRS-vNuhCNyrvqCuDgoS4CVC3MxieHFejnZWYXY2aQq6Q4_EQQvitdi7IX3jQt6JW4Wwp022gYNdRoSn-UChQQwiPtD3emhE_H_LpceyBaJcZkoCzChTr-MXVkjKEYr9nTnh2xZLhN')"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="bg-primary text-on-primary rounded-2xl p-lg md:p-xl text-center relative overflow-hidden reveal">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="grid grid-cols-6 h-full w-full">
+<div class="border-r border-white"></div><div class="border-r border-white"></div><div class="border-r border-white"></div><div class="border-r border-white"></div><div class="border-r border-white"></div><div></div>
+</div>
+</div>
+<div class="relative z-10 max-w-3xl mx-auto">
+<h2 class="font-display-lg-mobile md:font-headline-lg text-display-lg-mobile md:text-headline-lg mb-6">
+                            Készen áll az építkezésre?
+                        </h2>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-lg">
+                            Kérjen ingyenes konzultációt, és valósítsuk meg közösen álmai otthonát vagy üzleti ingatlanát.
+                        </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary px-10 py-5 rounded-lg font-label-md text-label-md hover:scale-105 transition-transform active:scale-95">
+                                Kapcsolatfelvétel
+                            </button>
+<button class="border border-white/30 text-white px-10 py-5 rounded-lg font-label-md text-label-md hover:bg-white/10 transition-colors">
+                                Ingyenes konzultáció
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg bg-surface-container-lowest border-t border-outline-variant">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-md text-headline-md text-primary mb-6">ARCHISTUDIO</div>
+<p class="text-on-surface-variant max-w-sm mb-6">
+                    Prémium építészeti kivitelezés és generálkivitelezés Magyarország egész területén. Minőség, amire építhet.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+</div>
+</div>
+<div>
+<h6 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-6">Oldalak</h6>
+<ul class="space-y-4 font-body-md text-body-md">
+<li><a class="text-on-surface-variant hover:text-primary transition-all" href="szolgaltatasok.html">Szolgáltatások</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all" href="referenciak.html">Projektek</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all" href="rolunk.html">Rólunk</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-all" href="kapcsolat.html">Kapcsolat</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-6">Jogi nyilatkozat</h6>
+<ul class="space-y-4 font-body-md text-body-md">
+<li><a class="text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" href="#">Adatvédelem</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" href="#">Sütik</a></li>
+<li><a class="text-on-surface-variant hover:text-primary underline-offset-4 hover:underline" href="#">ÁSZF</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop mt-lg pt-lg border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-on-surface-variant font-label-sm text-label-sm">© 2024 Archistudio Kft. Minden jog fenntartva.</p>
+<div class="flex gap-md">
+<span class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">call</span>
+                    +36 30 123 4567
+                </span>
+<span class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+                    info@archistudio.hu
+                </span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Floating Navbar Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Mobile Slide-in Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        function openMobileMenu() {
+            const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+            document.body.style.paddingRight = scrollbarWidth + 'px';
+            document.body.style.overflow = 'hidden';
+            mobileMenu.classList.remove('translate-x-full');
+            mobileMenuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        }
+        function closeMobileMenu() {
+            document.body.style.paddingRight = '';
+            document.body.style.overflow = '';
+            mobileMenu.classList.add('translate-x-full');
+            mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobileMenu));
+    </script>
+</body></html>
